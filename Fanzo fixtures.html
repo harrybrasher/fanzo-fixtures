@@ -14,129 +14,255 @@
 </head>
 <body>
 <p class="p1"><span class="s1">&lt;!DOCTYPE html&gt;</span></p>
-<p class="p1"><span class="s1">&lt;html&gt;</span></p>
+<p class="p1"><span class="s1">&lt;html lang="en"&gt;</span></p>
 <p class="p1"><span class="s1">&lt;head&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;meta charset="UTF-8"&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;title&gt;Sports Fixtures&lt;/title&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;meta charset="UTF-8" /&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;title&gt;FANZO Fixtures&lt;/title&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;meta name="viewport" content="width=device-width, initial-scale=1" /&gt;</span></p>
 <p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;style&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>body {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>font-family: Lato, sans-serif;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>background: #f8f2e0;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>color: #3a251b;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>margin: 0;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>padding: 20px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>/* Digital-signage friendly styling */</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>:root {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>--bg: #000;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>--fg: #fff;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>--muted: #bcbcbc;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>--rule: #2a2a2a;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>--accent: #15a9ff;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>--card: #0d0d0d;</span></p>
 <p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>h1 {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>text-align: center;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>margin-bottom: 20px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>html, body {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>height: 100%;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>margin: 0;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>background: var(--bg);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>color: var(--fg);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>-webkit-font-smoothing: antialiased;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>-moz-osx-font-smoothing: grayscale;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.wrap {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>box-sizing: border-box;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>padding: 28px 36px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.hdr {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>display: flex; align-items: baseline; justify-content: space-between;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>margin-bottom: 18px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.hdr h1 { font-size: 40px; margin: 0; letter-spacing: .5px; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.hdr .date { font-size: 20px; color: var(--muted); }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.grid {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>display: grid;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>grid-template-columns: 1fr;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>gap: 12px;</span></p>
 <p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
 <p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.fixture {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>display: flex;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>align-items: center;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>justify-content: space-between;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>border-bottom: 1px solid #444;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>padding: 15px 0;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.teams {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>display: flex;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>display: grid;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>grid-template-columns: 160px 1fr 220px;</span></p>
 <p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>align-items: center;</span></p>
 <p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>gap: 20px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>padding: 16px 18px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>background: var(--card);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>border: 1px solid var(--rule);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>border-radius: 14px;</span></p>
 <p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.teams img {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>width: 60px;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>height: 60px;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>object-fit: contain;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>background: #222;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>border-radius: 8px;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>padding: 5px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.logos {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>display: flex; gap: 14px; align-items: center; justify-content: center;</span></p>
 <p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.info {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>flex-grow: 1;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>text-align: center;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.logos img {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>width: 80px; height: 80px; object-fit: contain;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>background: #111; border-radius: 12px; padding: 10px;</span></p>
 <p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.title {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>font-size: 1.5em;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>font-weight: bold;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.info .title { font-size: 28px; font-weight: 700; margin-bottom: 4px; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.meta { display: flex; gap: 14px; flex-wrap: wrap; color: var(--muted); font-size: 18px; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.meta .pill {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>border: 1px solid var(--rule);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>padding: 4px 10px; border-radius: 999px;</span></p>
 <p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.desc {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>font-size: 1.2em;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>color: #bbb;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.kickoff {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>text-align: right;</span></p>
 <p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.sport, .date {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>font-size: 1em;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>color: #aaa;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.kickoff .time {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>font-size: 36px; font-weight: 800;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.kickoff .tz {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>font-size: 16px; color: var(--muted);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.empty, .error {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>text-align: center; color: var(--muted);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>font-size: 22px; padding: 40px 0;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.brand {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>margin-top: 8px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>font-size: 14px; color: var(--muted);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>text-align: right;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>@media (max-width: 900px) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>.fixture { grid-template-columns: 1fr; text-align: center; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>.kickoff { text-align: center; }</span></p>
 <p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
 <p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;/style&gt;</span></p>
 <p class="p1"><span class="s1">&lt;/head&gt;</span></p>
 <p class="p1"><span class="s1">&lt;body&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;h1&gt;Today’s Fixtures&lt;/h1&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;div id="fixtures"&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;div class="wrap"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;div class="hdr"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;h1&gt;Today’s Fixtures&lt;/h1&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;div class="date" id="todayLabel"&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;div id="fixtures" class="grid"&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;div class="brand"&gt;Powered by FANZO&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</span></p>
 <p class="p2"><span class="s1"></span><br></p>
 <p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;script&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>function formatDate(date) {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>// Returns YYYY-MM-DD</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>return date.toISOString().split("T")[0];</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>// ====== CONFIG ======</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const VENUE_ID = "124077"; // &lt;-- change if needed</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const FANZO_XML = `https://www-service.fanzo.com/venues/${VENUE_ID}/fixture/xml?newFields=1`;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>// Use a public CORS proxy to avoid browser / Fusion Signage blocking cross-origin XML.</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>// If FANZO later enables CORS for your origin, you can swap PROXIED_URL to FANZO_XML directly.</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const PROXIED_URL = "https://api.allorigins.win/raw?url=" + encodeURIComponent(FANZO_XML);</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>// Your signage is in South Australia; show local time and day there.</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const DISPLAY_TZ = "Australia/Adelaide";</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>// ====== HELPERS ======</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const el = sel =&gt; document.querySelector(sel);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const fixturesContainer = el("#fixtures");</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>function todayYMDAdelaide() {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>// Get "today" in Adelaide as yyyy-mm-dd</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const now = new Date();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const parts = new Intl.DateTimeFormat("en-CA", { // en-CA gives YYYY-MM-DD easily</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>timeZone: DISPLAY_TZ, year: "numeric", month: "2-digit", day: "2-digit"</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>}).formatToParts(now).reduce((acc, p) =&gt; (acc[p.type] = p.value, acc), {});</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>return `${parts.year}-${parts.month}-${parts.day}`;</span></p>
 <p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
 <p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>function formatHumanDateAdelaide(d) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>return new Intl.DateTimeFormat("en-AU", {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>timeZone: DISPLAY_TZ,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>weekday: "long", day: "numeric", month: "long", year: "numeric"</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>}).format(d);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>function formatTimeAdelaide(d) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>return new Intl.DateTimeFormat("en-AU", {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>timeZone: DISPLAY_TZ, hour: "2-digit", minute: "2-digit", hour12: false</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>}).format(d);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>function parseFixtureLocal(dateStr) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>// FANZO sample shows format "YYYY-MM-DD HH:mm:ss" with no TZ.</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>// Assume local time. Replace space with 'T' so browser treats as local.</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>// (Fusion devices in SA will interpret as Adelaide time; we only *display* in Adelaide TZ.)</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>if (!dateStr) return null;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>return new Date(dateStr.replace(" ", "T"));</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>function sameDayAdelaide(a, ymd) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>// Compare a Date to a Y-M-D string in Adelaide TZ</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const parts = new Intl.DateTimeFormat("en-CA", {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>timeZone: DISPLAY_TZ, year: "numeric", month: "2-digit", day: "2-digit"</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>}).formatToParts(a).reduce((acc, p) =&gt; (acc[p.type] = p.value, acc), {});</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const compare = `${parts.year}-${parts.month}-${parts.day}`;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>return compare === ymd;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>function textOrNull(nodeList, tag) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const n = nodeList.getElementsByTagName(tag)[0];</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>return n ? n.textContent.trim() : null;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>function textNSOrNull(nodeList, localName) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>// For &lt;dc:date&gt; with namespace — be permissive</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const n = nodeList.getElementsByTagNameNS("*", localName)[0];</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>return n ? n.textContent.trim() : null;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>function renderEmpty(msg) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>fixturesContainer.innerHTML = `&lt;div class="empty"&gt;${msg}&lt;/div&gt;`;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>function renderError(msg) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>fixturesContainer.innerHTML = `&lt;div class="error"&gt;${msg}&lt;/div&gt;`;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>// ====== MAIN LOAD ======</span></p>
 <p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>async function loadFixtures() {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>el("#todayLabel").textContent = formatHumanDateAdelaide(new Date());</span></p>
+<p class="p2"><span class="s1"></span><br></p>
 <p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>try {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const response = await fetch("https://www-service.fanzo.com/venues/124077/fixture/xml?newFields=1");</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const text = await response.text();</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const parser = new DOMParser();</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const xml = parser.parseFromString(text, "application/xml");</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>// First try via CORS proxy</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>let res = await fetch(PROXIED_URL, { cache: "no-store" });</span></p>
 <p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const items = xml.getElementsByTagName("item");</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const container = document.getElementById("fixtures");</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>container.innerHTML = "";</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const todayStr = formatDate(new Date());</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>let hasFixtures = false;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>for (let i = 0; i &lt; items.length; i++) {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>const title = items[i].getElementsByTagName("title")[0]?.textContent.trim();</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>const desc = items[i].getElementsByTagName("description")[0]?.textContent.trim();</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>const sport = items[i].getElementsByTagName("sport")[0]?.textContent.trim();</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>const team1 = items[i].getElementsByTagName("team1")[0]?.textContent.trim();</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>const team2 = items[i].getElementsByTagName("team2")[0]?.textContent.trim();</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>const dateStr = items[i].getElementsByTagName("dc:date")[0]?.textContent.trim();</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>if (!dateStr) continue;</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>// Parse fixture date</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>const fixtureDate = new Date(dateStr.replace(" ", "T"));</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>const fixtureDay = formatDate(fixtureDate);</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>// Only show if date matches today</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>if (fixtureDay === todayStr) {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>hasFixtures = true;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const div = document.createElement("div");</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>div.className = "fixture";</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>div.innerHTML = `</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;div class="teams"&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;img src="${team1}" alt="Team 1"&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;img src="${team2}" alt="Team 2"&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;div class="info"&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;div class="title"&gt;${title}&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;div class="desc"&gt;${desc}&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;div class="sport"&gt;${sport}&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;div class="date"&gt;${fixtureDate.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})}&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>`;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>container.appendChild(div);</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>// If the proxy fails for any reason, fall back to direct (may CORS-fail in browser but some signage players allow it)</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>if (!res.ok) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>res = await fetch(FANZO_XML, { cache: "no-store" });</span></p>
 <p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
 <p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>if (!hasFixtures) {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>container.innerHTML = "&lt;p style='text-align:center;color:#bbb;'&gt;No fixtures today.&lt;/p&gt;";</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>if (!res.ok) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>renderError("Couldn’t fetch the FANZO feed.");</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>return;</span></p>
 <p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>} catch (err) {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>console.error("Error loading fixtures:", err);</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const raw = await res.text();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const xml = new window.DOMParser().parseFromString(raw, "application/xml");</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>// Check for parsererror</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>if (xml.querySelector("parsererror")) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>renderError("Feed parse error.");</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>return;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const items = Array.from(xml.getElementsByTagName("item"));</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const today = todayYMDAdelaide();</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const todays = items.map(item =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>const title = textOrNull(item, "title");</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>const desc<span class="Apple-converted-space">  </span>= textOrNull(item, "description");</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>const sport = textOrNull(item, "sport");</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>const team1 = textOrNull(item, "team1");</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>const team2 = textOrNull(item, "team2");</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>const dateStr = textNSOrNull(item, "date") || textOrNull(item, "date") || textOrNull(item, "dc:date");</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>const link = textOrNull(item, "link");</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>const when = parseFixtureLocal(dateStr);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>return { title, desc, sport, team1, team2, when, link };</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}).filter(f =&gt; f.when &amp;&amp; sameDayAdelaide(f.when, today))</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>.sort((a, b) =&gt; a.when - b.when);</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>if (!todays.length) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>renderEmpty("No fixtures today.");</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>return;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>fixturesContainer.innerHTML = todays.map(f =&gt; `</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;div class="fixture"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div class="logos"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>${f.team1 ? `&lt;img src="${f.team1}" alt="Team 1" loading="lazy"&gt;` : ""}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>${f.team2 ? `&lt;img src="${f.team2}" alt="Team 2" loading="lazy"&gt;` : ""}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div class="info"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;div class="title"&gt;${f.title ?? "Fixture"}&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;div class="meta"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>${f.desc<span class="Apple-converted-space">  </span>? `&lt;span class="pill"&gt;${f.desc}&lt;/span&gt;` : ""}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>${f.sport ? `&lt;span class="pill"&gt;${f.sport}&lt;/span&gt;` : ""}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>${f.link<span class="Apple-converted-space">  </span>? `&lt;span class="pill"&gt;&lt;a href="${f.link}" target="_blank" rel="noopener" style="color:inherit;text-decoration:none"&gt;More&lt;/a&gt;&lt;/span&gt;` : ""}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div class="kickoff"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;div class="time"&gt;${formatTimeAdelaide(f.when)}&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;div class="tz"&gt;${DISPLAY_TZ.replace("/", " / ")}&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>`).join("");</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>} catch (e) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>console.error(e);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>renderError("Error loading feed.");</span></p>
 <p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>}</span></p>
 <p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
 <p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>// Initial load + refresh every 5 minutes</span></p>
 <p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>loadFixtures();</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>setInterval(loadFixtures, 300000); // refresh every 5 mins</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>setInterval(loadFixtures, 5 * 60 * 1000);</span></p>
 <p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;/script&gt;</span></p>
 <p class="p1"><span class="s1">&lt;/body&gt;</span></p>
 <p class="p1"><span class="s1">&lt;/html&gt;</span></p>
